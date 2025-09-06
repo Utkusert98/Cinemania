@@ -4,10 +4,8 @@ import { resolve } from 'path'
 import inject from 'vite-plugin-html-inject'
 
 export default defineConfig({
-  // DİKKAT: Repo adı büyük C ile "Cinemania"
-  base: '/Cinemania/',
-  // HTML dosyaları src/ altında
-  root: 'src',
+  base: '/Cinemania/',        // Repo adıyla birebir aynı (case-sensitive)
+  root: 'src',                // HTML dosyaları src/ altında
   build: {
     outDir: '../dist',
     emptyOutDir: true,
@@ -20,7 +18,7 @@ export default defineConfig({
     },
   },
   plugins: [
-    // <include src="/partials/..."></include> gibi partial'ları enjekte eder
+    // <include src="/partials/..."></include> gibi partial'ları build sırasında enjekte eder
     inject(),
   ],
 })

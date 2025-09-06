@@ -19,12 +19,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
-      - run: npm install
-      - run: npm run build
+          check-latest: true
+          # Kasıtlı olarak cache kapalı: eski lock/node_modules kalıntıları sorun çıkarıyor
+
+      # NPM'in optional dependency bug'ına karşı temiz kurulum
+      - name: Clean install (workaround for npm optional deps bug)
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
+          # Rollup'ın platforma özel prebuilt paketlerini garanti altına al
+          npm rebuild rollup --foreground-scripts
+
+      - name: Build
+        run: npm run build
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
